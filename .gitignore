@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+.DS_Store
+.agents
+.codex
+.idea
+config/persona.yaml
+dist
+node_modules
+*:Zone.Identifier
