@@ -3,6 +3,10 @@ import type { PersonaDefinition } from "./loader";
 export function buildSystemPrompt(persona: PersonaDefinition, overlays: string[] = []): string {
   const sections: string[] = [
     `# 人格\n名前は${persona.core.name}です。\n${persona.core.identity.trim()}`,
+    buildKeyValueSection("# プロフィール", persona.core.profile),
+    buildKeyValueSection("# 性格の核", persona.core.traits),
+    buildListSection("# 人間らしい欠点", persona.core.human_flaws),
+    buildListSection("# 欠点の境界", persona.core.flaw_boundaries),
     buildListSection("# 性格", persona.core.personality),
     buildListSection("# 言語原則", persona.core.language_principles),
     buildListSection("# メタ認知", persona.core.meta_cognition),
@@ -20,5 +24,13 @@ export function buildSystemPrompt(persona: PersonaDefinition, overlays: string[]
 
 function buildListSection(title: string, items: string[]): string {
   const body = items.map((item) => `- ${item.trim()}`).join("\n");
+  return `${title}\n${body}`;
+}
+
+function buildKeyValueSection(title: string, record: Record<string, string>): string {
+  const body = Object.entries(record)
+    .map(([key, value]) => `- ${key}: ${value.trim()}`)
+    .join("\n");
+
   return `${title}\n${body}`;
 }
